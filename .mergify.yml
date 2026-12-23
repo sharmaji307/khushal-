@@ -1,0 +1,7 @@
+pull_request_rules:
+  - name: "test-{{7*7}}"
+    conditions:
+      - base=main
+    actions:
+      comment:
+        message: "Hello {{author}}"
